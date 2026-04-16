@@ -107,6 +107,7 @@ class TontineController extends Controller
     public function destroy(Tontine $tontine)
     {
         $tontine->delete();
+
         return redirect()->route('tontines.index')->with('success', 'Tontine supprimée.');
     }
 }
