@@ -3,12 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Espace membre UADB Tontine" />
     <title>@yield('titre', 'Espace membre') - UADB Tontine</title>
 
     <link href="{{ asset('dist/css/bootstrap.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('dist/css/dashboard.css') }}" rel="stylesheet" />
+    <style>
+      body { background-color: #f8fafc; }
+      .card.shadow-sm { box-shadow: 0 1px 20px rgba(0, 0, 0, 0.05); }
+      .table thead { background-color: #eef3f8; }
+      .nav-link.active { background-color: rgba(13, 110, 253, .1); border-radius: .5rem; }
+      .page-title { letter-spacing: 0.02em; }
+      .hero-panel { min-height: 180px; }
+    </style>
   </head>
-  <body>
+  <body class="bg-light">
     {{-- Icônes Bootstrap déjà définies dans ton layout admin, tu peux les copier/coller ici si besoin --}}
     {{-- ... éventuellement tes <svg> symbol comme dans admin.app ... --}}
          <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
@@ -201,7 +210,7 @@
       <div class="row">
         @include('Membre.sidebar')
 
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
           @yield('contenu')
         </main>
       </div>

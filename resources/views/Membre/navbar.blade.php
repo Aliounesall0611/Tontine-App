@@ -1,13 +1,17 @@
 <header
-  class="navbar sticky-top bg-dark flex-md-nowrap p-0 shadow"
+  class="navbar sticky-top navbar-dark bg-primary flex-md-nowrap p-0 shadow"
   data-bs-theme="dark"
 >
   <a
     class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 text-white"
     href="{{ route('membre.dashboard') }}"
   >
-    UADB Tontine - Espace membre
+    UADB Tontine
   </a>
+
+  <div class="text-white d-none d-md-flex align-items-center px-3 small">
+    Espace membre
+  </div>
 
   <ul class="navbar-nav flex-row d-md-none">
     <li class="nav-item text-nowrap">

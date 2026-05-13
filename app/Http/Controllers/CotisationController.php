@@ -101,11 +101,11 @@ class CotisationController extends Controller
         //Verifier encore que le membre appartient a la tontine
         $membre = Membre::findOrFail($validated['membre_id']);
 
-        if (! $membre->tontines()->where('tontine_id', $validated['tontine_id'])->exists()) {
-            return back()
-                ->withErrors(['tontine_id' => "Ce membre n'appartient pas à cette tontine."])
-                ->withInput();
-        }
+        if ($membre->tontine_id != $validated['tontine_id']) {
+    return back()
+        ->withErrors(['tontine_id' => "Ce membre n'appartient pas à cette tontine."])
+        ->withInput();
+}
 
         $cotisation->update($validated);
 

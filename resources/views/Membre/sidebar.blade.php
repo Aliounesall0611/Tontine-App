@@ -25,6 +25,17 @@
     </div>
 
     <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
+      <div class="px-3 mb-3">
+        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+            <span class="fw-bold">{{ strtoupper(substr($membre?->nom ?? 'U', 0, 1)) }}</span>
+          </div>
+          <div>
+            <div class="fw-semibold">{{ $membre?->nom ?? 'Membre' }}</div>
+            <div class="text-muted small">Espace membre</div>
+          </div>
+        </div>
+      </div>
 
       {{-- MENU PRINCIPAL MEMBRE --}}
       <ul class="nav flex-column mb-2">

@@ -3,22 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <meta
-      name="author"
-      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
-    />
-    <meta name="generator" content="Astro v5.13.2" />
-    <title>@yield('titre')</title>
-    <link
-      rel="canonical"
-      href="https://getbootstrap.com/docs/5.3/examples/dashboard/"/>
+    <meta name="description" content="Gestion de tontine UADB - interface administrative" />
+    <meta name="author" content="UADB Tontine" />
+    <title>@yield('titre', 'UADB Tontine') | Administration</title>
 
     <link href="{{ asset('dist/css/bootstrap.min.css') }}" rel="stylesheet" />
-    <meta name="theme-color" content="#712cf9" />
     <link href="{{ asset('dist/css/dashboard.css') }}" rel="stylesheet" />
+    <style>
+      body { background-color: #f4f6fb; }
+      .page-heading { padding-top: 1rem; padding-bottom: 1rem; }
+      .card.shadow-sm { box-shadow: 0 1px 20px rgba(0, 0, 0, 0.05); }
+      .table thead { background-color: #f1f3f5; }
+      .nav-link.active { background-color: rgba(13, 110, 253, .08); border-radius: .5rem; }
+      .sidebar { min-height: 100vh; }
+      .navbar-brand { letter-spacing: 0.02em; }
+    </style>
   </head>
-  <body>
+  <body class="bg-light">
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="check2" viewBox="0 0 16 16">
         <path
@@ -208,7 +209,7 @@
     <div class="container-fluid">
       <div class="row">
         @include('admin.sidebar')
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
           @yield('contenu')
         </main>
       </div>

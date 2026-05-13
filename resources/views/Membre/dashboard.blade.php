@@ -3,127 +3,134 @@
 @section('titre', 'Mon espace membre')
 
 @section('contenu')
-<div class="pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">Mon tableau de bord</h1>
-    <p class="text-muted mb-0">
-        Bonjour, {{ $membre->nom }} {{ $membre->prenom }}.
-    </p>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center pt-3 pb-2 mb-4 border-bottom">
+    <div>
+        <h1 class="h2 mb-1">Mon tableau de bord</h1>
+        <p class="text-muted mb-0">Bonjour, {{ $membre->nom }} {{ $membre->prenom }}.</p>
+    </div>
 </div>
 
-{{-- ROW DE CARTES STATISTIQUES --}}
-<div class="row mb-4">
-    <div class="col-md-3 mb-3">
-        <div class="card text-bg-primary h-100">
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
             <div class="card-body">
-                <h6 class="card-title text-uppercase small mb-2">Total cotisé</h6>
+                <h6 class="text-uppercase text-secondary small mb-3">Total cotisé</h6>
                 <h3 class="mb-0">{{ number_format($totalCotisations, 0, ',', ' ') }} FCFA</h3>
             </div>
         </div>
     </div>
-
-    <div class="col-md-3 mb-3">
-        <div class="card text-bg-success h-100">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
             <div class="card-body">
-                <h6 class="card-title text-uppercase small mb-2">Nombre de cotisations</h6>
+                <h6 class="text-uppercase text-secondary small mb-3">Nombre de cotisations</h6>
                 <h3 class="mb-0">{{ $nbCotisations }}</h3>
             </div>
         </div>
     </div>
-
-    <div class="col-md-3 mb-3">
-        <div class="card text-bg-info h-100">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
             <div class="card-body">
-                <h6 class="card-title text-uppercase small mb-2">Moyenne par cotisation</h6>
+                <h6 class="text-uppercase text-secondary small mb-3">Moyenne par cotisation</h6>
                 <h3 class="mb-0">{{ number_format($moyenneCotisations, 0, ',', ' ') }} FCFA</h3>
             </div>
         </div>
     </div>
-
-    <div class="col-md-3 mb-3">
-        <div class="card text-bg-warning h-100">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm h-100">
             <div class="card-body">
-                <h6 class="card-title text-uppercase small mb-2">Prochain tour</h6>
+                <h6 class="text-uppercase text-secondary small mb-3">Prochain tour</h6>
                 @if($prochainTour)
                     <p class="mb-1"><strong>Tour {{ $prochainTour->numero_tour }}</strong></p>
                     <p class="mb-0">{{ $prochainTour->date_tour }}</p>
                 @else
-                    <p class="mb-0">Aucun tour à venir</p>
+                    <p class="mb-0 text-muted">Aucun tour à venir</p>
                 @endif
             </div>
         </div>
     </div>
 </div>
 
-{{-- INFOS PERSONNELLES --}}
-<div class="row mb-4">
-    <div class="col-lg-6 mb-3">
-        <div class="card h-100">
-            <div class="card-header">
-                Mes informations
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white border-0">
+                <h5 class="mb-0">Mes informations</h5>
             </div>
             <div class="card-body">
-                <p class="mb-1"><strong>Email :</strong> {{ $membre->email }}</p>
-                <p class="mb-1"><strong>Téléphone :</strong> {{ $membre->telephone }}</p>
-                <p class="mb-1"><strong>CNI :</strong> {{ $membre->cni }}</p>
-                <p class="mb-1"><strong>Adresse :</strong> {{ $membre->adresse }}</p>
-                <p class="mb-1"><strong>Date de naissance :</strong> {{ $membre->date_naissance }}</p>
+                <dl class="row mb-0">
+                    <dt class="col-5 text-secondary">Email</dt>
+                    <dd class="col-7">{{ $membre->email }}</dd>
+
+                    <dt class="col-5 text-secondary">Téléphone</dt>
+                    <dd class="col-7">{{ $membre->telephone }}</dd>
+
+                    <dt class="col-5 text-secondary">CNI</dt>
+                    <dd class="col-7">{{ $membre->cni }}</dd>
+
+                    <dt class="col-5 text-secondary">Adresse</dt>
+                    <dd class="col-7">{{ $membre->adresse ?? 'Non renseignée' }}</dd>
+
+                    <dt class="col-5 text-secondary">Date de naissance</dt>
+                    <dd class="col-7">{{ $membre->date_naissance ?? 'Non renseignée' }}</dd>
+                </dl>
             </div>
         </div>
     </div>
-
-    <div class="col-lg-6 mb-3" id="tontine">
-        <div class="card h-100">
-            <div class="card-header">
-                Ma tontine
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white border-0">
+                <h5 class="mb-0">Ma tontine</h5>
             </div>
             <div class="card-body">
                 @if($tontine)
-                    <p class="mb-1"><strong>Nom :</strong> {{ $tontine->nom }}</p>
-                    <p class="mb-1"><strong>Montant de base :</strong> {{ $tontine->montant_base }} FCFA</p>
-                    <p class="mb-1"><strong>Date de début :</strong> {{ $tontine->date_debut }}</p>
+                    <p class="mb-2"><strong>Nom :</strong> {{ $tontine->nom }}</p>
+                    <p class="mb-2"><strong>Montant de base :</strong> {{ $tontine->montant_base }} FCFA</p>
+                    <p class="mb-0"><strong>Date de début :</strong> {{ $tontine->date_debut }}</p>
                 @else
-                    <p class="mb-0">Vous n'êtes lié à aucune tontine pour le moment.</p>
+                    <p class="mb-0 text-muted">Vous n'êtes lié à aucune tontine pour le moment.</p>
                 @endif
             </div>
         </div>
     </div>
 </div>
 
-{{-- TABLEAU DES COTISATIONS --}}
-<hr id="cotisations">
-
-<h3 class="mb-3">Mes cotisations</h3>
-
-@if($cotisations->count())
-    <div class="table-responsive small">
-        <table class="table table-striped table-sm">
-            <thead>
-                <tr>
-                    <th>Date paiement</th>
-                    <th>Montant</th>
-                    <th>Tour</th>
-                    <th>Tontine</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($cotisations as $cotisation)
-                    <tr>
-                        <td>{{ $cotisation->date_paiement }}</td>
-                        <td>{{ number_format($cotisation->montant, 0, ',', ' ') }} FCFA</td>
-                        <td>
-                            @if($cotisation->tour)
-                                Tour {{ $cotisation->tour->numero_tour }}
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td>{{ $cotisation->tontine->nom ?? '-' }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+<div class="card shadow-sm">
+    <div class="card-header bg-white border-0">
+        <h5 class="mb-0">Mes cotisations récentes</h5>
     </div>
-@else
-    <p>Vous n'avez pas encore de cotisation.</p>
-@endif
+    <div class="card-body p-0">
+        @if($cotisations->count())
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="align-middle">
+                        <tr>
+                            <th>Date paiement</th>
+                            <th>Montant</th>
+                            <th>Tour</th>
+                            <th>Tontine</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($cotisations as $cotisation)
+                            <tr>
+                                <td>{{ $cotisation->date_paiement }}</td>
+                                <td>{{ number_format($cotisation->montant, 0, ',', ' ') }} FCFA</td>
+                                <td>
+                                    @if($cotisation->tour)
+                                        Tour {{ $cotisation->tour->numero_tour }}
+                                    @else
+                                        —
+                                    @endif
+                                </td>
+                                <td>{{ $cotisation->tontine->nom ?? '—' }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div class="p-4 text-muted">Aucune cotisation enregistrée pour le moment.</div>
+        @endif
+    </div>
+</div>
 @endsection
