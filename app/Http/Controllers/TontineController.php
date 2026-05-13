@@ -17,7 +17,7 @@ class TontineController extends Controller
         $tontines = Tontine::with('organisateur')
                     ->orderBy('date_debut','desc')
                     ->paginate(10);
-        return view('tontines.index', compact('tontines'));
+        return view('admin.pages.Tontine.index', compact('tontines'));
     }
 
     /**
@@ -28,7 +28,7 @@ class TontineController extends Controller
         //Pour un select d'organiteurs dans le formulaire
         $organisateurs = Organisateur::orderBy('nom')->get();
 
-        return view('tontines.create', compact('organisateurs'));
+        return view('admin.pages.Tontine.create', compact('organisateurs'));
     }
 
     /**
@@ -61,11 +61,40 @@ class TontineController extends Controller
      * Afficher le detail d'une tontine.
      */
     public function show(Tontine $tontine)
-    {
-        // on pourra charger membres, tours, cotisations
-        $tontine->load('organisateur', 'membres', 'tours', 'cotisations');
-        return view('tontines.show', compact('tontine'));
+{
+    // On charge toutes les relations utiles
+    $tontine->load([
+        'organisateur',
+        'membres',
+        'tours.beneficiaire',
+        'cotisations.membre',
+    ]);
+
+    // Tous les membres de la tontine
+    $membres = $tontine->membres;
+
+    // IDs des membres déjà bénéficiaires d'au moins un tour
+    $beneficiaireIds = $tontine->tours
+        ->whereNotNull('beneficiaire_id')
+        ->pluck('beneficiaire_id')
+        ->unique();
+
+    // Premier membre de la tontine qui n'est pas encore bénéficiaire
+    $prochainBeneficiaire = $membres
+        ->whereNotIn('id', $beneficiaireIds)
+        ->first();
+
+    // Si tout le monde a déjà été bénéficiaire, on peut éventuellement revenir au premier
+    if (! $prochainBeneficiaire && $membres->isNotEmpty()) {
+        $prochainBeneficiaire = $membres->first();
     }
+
+    return view('admin.pages.Tontine.show', [
+        'tontine'              => $tontine,
+        'prochainBeneficiaire' => $prochainBeneficiaire,
+    ]);
+}
+
 
     /**
      * Afficher le formulaire d'edition d'une tontine.
@@ -74,7 +103,7 @@ class TontineController extends Controller
     {
         $organisateurs = Organisateur::orderBy('nom')->get();
 
-        return view('tontines.edit', compact('tontine','organisateurs'));
+        return view('admin.pages.Tontine.edit', compact('tontine','organisateurs'));
     }
 
     /**

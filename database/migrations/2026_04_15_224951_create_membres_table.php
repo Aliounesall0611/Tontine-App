@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('membres', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->string('prenom')->nullable();
-            $table->string('email')->nullable()->unique();
-            $table->string('telephone')->nullable();
+            $table->string('prenom');
+            $table->string('telephone')->unique();
             $table->string('adresse')->nullable();
             $table->date('date_naissance')->nullable();
+            $table->string('cni')->unique();
             $table->timestamps();
         });
     }

@@ -19,7 +19,7 @@ class CotisationController extends Controller
                         ->orderByDesc('date_paiement')
                         ->paginate(10);
 
-         return view('cotisations.index',compact('cotisations'));
+         return view('admin.pages.cotisations.index',compact('cotisations'));
     }
 
     /**
@@ -27,11 +27,11 @@ class CotisationController extends Controller
      */
     public function create()
     {
-        $membre = Membre::orderBy('nom')->get();
+        $membres = Membre::orderBy('nom')->get();
         $tontines = Tontine::orderBy('nom')->get();
         $tours = Tour::orderBy('numero_tour')->get();
 
-        return view('cotisations.create', compact('membres','tontines','tours'));
+        return view('admin.pages.cotisations.create', compact('membres','tontines','tours'));
     }
 
     /**
@@ -50,16 +50,16 @@ class CotisationController extends Controller
         //Controler que le membre appartient bien a la tontine
         $membre = Membre::findOrFail($validated['membre_id']);
 
-        if (! $membre->tontines()->where('tontine_id', $validated['tontine_id'])->exists()) {
-            return back()
-                ->withErrors(['tontine_id' => "Ce membre n'appartient pas à cette tontine."])
-                ->withInput();
-        }
+       if ($membre->tontine_id != $validated['tontine_id']) {
+    return back()
+        ->withErrors(['tontine_id' => "Ce membre n'appartient pas à cette tontine."])
+        ->withInput();
+}
 
         Cotisation::create($validated);
 
         return redirect()
-                    ->route('cotisation.index')
+                    ->route('cotisations.index')
                     ->with('success','Cotisation enregistrée avec succès.');
     }
 
@@ -70,7 +70,7 @@ class CotisationController extends Controller
     {
         $cotisation->load('membre','tontine','tour');
 
-        return view('cotisations.show',compact('cotisation'));
+        return view('admin.pages.cotisations.show',compact('cotisation'));
     }
 
     /**
@@ -82,7 +82,7 @@ class CotisationController extends Controller
         $tontines = Tontine::orderBy('nom')->get();
         $tours    = Tour::orderBy('numero_tour')->get();
 
-        return view('cotisations.edit', compact('cotisation', 'membres', 'tontines', 'tours'));
+        return view('admin.pages.cotisations.edit', compact('cotisation', 'membres', 'tontines', 'tours'));
     }
 
     /**

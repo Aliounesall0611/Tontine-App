@@ -19,7 +19,7 @@ class Tontine extends Model
         'montant_total',
         'taux',
         'montant_taux',
-        'id_organisateur'
+        'organisateur_id',
     ];
 
     /**!SECTION
@@ -33,8 +33,8 @@ class Tontine extends Model
      * Une tontine a plusieurs membres (many-to-many)
      */
     public function membres(){
-        //pivot membre_tontine
-        return $this-> belongsToMany(Membre::class, 'membre_tontine', 'tontine_id', 'membre_id')->withTimestamps();
+        //un tontine a plusieurs membres
+        return $this->hasMany(Membre::class);
     }
 
     /**!SECTION

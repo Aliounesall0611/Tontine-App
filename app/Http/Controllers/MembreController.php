@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Membre;
+use App\Models\Tontine;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class MembreController extends Controller
 {
@@ -12,7 +15,9 @@ class MembreController extends Controller
      */
     public function index()
     {
-        $membres = Membre::orderBy('nom')->paginate(10);
+        $membres = Membre::with('tontine')
+        ->orderBy('nom')
+        ->paginate(10);
 
         return view('membres.index',compact('membres'));
     }
@@ -22,7 +27,8 @@ class MembreController extends Controller
      */
     public function create()
     {
-        return view('membres.create');
+        $tontines = Tontine::orderBy('nom')->get();
+        return view('membres.create', compact('tontines'));
     }
 
     /**
@@ -37,13 +43,30 @@ class MembreController extends Controller
             'adresse'        => 'nullable|string|max:255',
             'date_naissance' => 'nullable|date|before:today',
             'cni'            => 'required|string|max:50|unique:membres,cni',
+            'tontine_id'     => 'required|exists:tontines,id',
+            'email'          => 'required|email|max:255|unique:membres,email',
+            'password'       => 'required|string|min:8|confirmed',
         ]);
 
-        Membre::create($validated);
+        // Données pour le membre (on enlève les champs auth)
+        $membreData = collect($validated)
+            ->except(['password', 'password_confirmation'])
+            ->toArray();
+
+        $membre = Membre::create($membreData);
+
+        // Création du User lié
+        User::create([
+            'name'      => $membre->nom . ' ' . $membre->prenom,
+            'email'     => $membre->email,
+            'password'  => Hash::make($validated['password']),
+            'role'      => 'membre',
+            'membre_id' => $membre->id,
+        ]);
 
         return redirect()
             ->route('membres.index')
-            ->with('success', 'Membre créé avec succès.');
+            ->with('success', 'Membre et compte créé avec succès.');
     }
 
     /**
@@ -51,7 +74,13 @@ class MembreController extends Controller
      */
     public function show(Membre $membre)
     {
-        // On pourra charger les cotisations après : $membre->load('cotisations');
+        //Charger les membres
+        $membre->load(
+            'tontine', //Tontine du membre
+            'cotisations.tontine', //tontine de chaque cotisation
+            'cotisations.tour', //tour de chaque cotisation
+            );
+
         return view('membres.show', compact('membre'));
     }
 
@@ -60,7 +89,9 @@ class MembreController extends Controller
      */
     public function edit(Membre $membre)
     {
-        return view('membres.edit', compact('membre'));
+        $tontines = Tontine::orderBy('nom')->get();
+
+        return view('membres.edit', compact('membre', 'tontines'));
     }
 
     /**
@@ -75,6 +106,8 @@ class MembreController extends Controller
             'adresse'        => 'nullable|string|max:255',
             'date_naissance' => 'nullable|date|before:today',
             'cni'            => 'required|string|max:50|unique:membres,cni,' . $membre->id,
+            'tontine_id'     => 'required|exists:tontines,id',
+            'email'          => 'required|email|max:255|unique:membres,email',
         ]);
 
         $membre->update($validated);

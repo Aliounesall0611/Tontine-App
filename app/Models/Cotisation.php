@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Cotisation extends Model
 {
@@ -22,7 +23,7 @@ class Cotisation extends Model
     /**
      * La cotisation appartient à un membre.
      */
-    public function membre()
+    public function membre(): BelongsTo
     {
         return $this->belongsTo(Membre::class, 'membre_id');
     }
@@ -31,7 +32,7 @@ class Cotisation extends Model
     /**
      * La cotisation appartient à une tontine.
      */
-    public function tontine()
+    public function tontine(): BelongsTo
     {
         return $this->belongsTo(Tontine::class, 'tontine_id');
     }
@@ -39,7 +40,7 @@ class Cotisation extends Model
     /**
      * La cotisation est liée à un tour (optionnel).
      */
-    public function tour()
+    public function tour(): BelongsTo
     {
         return $this->belongsTo(Tour::class, 'tour_id');
     }

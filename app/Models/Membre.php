@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Membre extends Model
 {
@@ -18,22 +20,22 @@ class Membre extends Model
         'adresse',
         'date_naissance',
         'cni',
+        'tontine_id',
+        'email',
     ];
 
-
     /**
-     * Un membre appartient à plusieurs tontines (many-to-many).
+     * Un membre appartient à UNE tontine.
      */
-    public function tontines()
+    public function tontine(): BelongsTo
     {
-        return $this->belongsToMany(Tontine::class, 'membre_tontine', 'membre_id', 'tontine_id')
-                    ->withTimestamps();
+        return $this->belongsTo(Tontine::class, 'tontine_id');
     }
 
     /**
      * Un membre a plusieurs cotisations.
      */
-    public function cotisations()
+    public function cotisations(): HasMany
     {
         return $this->hasMany(Cotisation::class, 'membre_id');
     }
@@ -41,8 +43,13 @@ class Membre extends Model
     /**
      * Un membre peut être bénéficiaire de plusieurs tours.
      */
-    public function toursBeneficiaire()
+    public function toursBeneficiaire(): HasMany
     {
         return $this->hasMany(Tour::class, 'beneficiaire_id');
+    }
+
+    public function user()
+    {
+        return $this->hasOne(User::class);
     }
 }
