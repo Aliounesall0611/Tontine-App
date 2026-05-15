@@ -1,56 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Acceuil</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UADB Tontine - Accueil</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+
+    <!-- Styles Laravel (Vite) -->
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
+
+    <!-- Ton CSS custom -->
+    <link rel="stylesheet" href="{{ asset('dist/css/style.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-   <nav class="navbar navbar-expand-lg bg-primary" >
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Features</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Pricing</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-        </li>
-      </ul>
+<body class="bg-light" style="background: url('tontine.jpg') no-repeat center center fixed;
+    background-size: cover;">
+
+    <div class="info-section text-center py-4">
+        <h2>Pourquoi choisir notre plateforme ?</h2>
+        <p>Gérez vos tontines en toute sécurité, avec des transactions transparentes et un suivi en temps réel.</p>
     </div>
-  </div>
-</nav>
 
-{{-- Cartes --}}
-<div class="container">
-    <div class="row">
-        @for ($i=0;$i<10;$i++)
-            <div class="card" style="width: 18rem;">
-              <img src="image3.png" class="card-img-top" alt="...">
-            <div class="card-body">
-               <h5 class="card-title">Card title</h5>
-               <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-               <a href="#" class="btn btn-primary">Go somewhere</a>
-            </div>
-</div>
-        @endfor
+    <div class="stats text-center mb-4 ">
+        <p style="color: black;">
+            <i class="fas fa-users"></i>
+            Déjà <strong>{{ $usersCount ?? '500+' }}</strong> utilisateurs inscrits !
+        </p>
+        <p style="color: black;">
+            <i class="fas fa-handshake"></i>
+            <strong>{{ $tontinesCount ?? '150+' }}</strong> tontines créées.
+        </p>
     </div>
-</div>
 
+    <div class="overlay text-center">
+        <h1>Bienvenue sur UADB Tontine</h1>
+        <p>Gérez vos tontines en toute simplicité et sécurité avec notre plateforme.</p>
 
-{{-- JavaScript --}}
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        @if (Route::has('login'))
+            @auth
+                {{-- Si l'utilisateur est connecté, on l’envoie vers le bon espace --}}
+                @php
+                    $user = Auth::user();
+                    $isMembre = isset($user->membre); // adapte selon ta logique
+                @endphp
+
+                @if ($isMembre)
+                    <a href="{{ route('membre.dashboard') }}" class="btn btn-primary me-2">
+                        <i class="fas fa-tachometer-alt"></i> Espace membre
+                    </a>
+                @else
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary me-2">
+                        <i class="fas fa-tachometer-alt"></i> Espace administrateur
+                    </a>
+                @endif
+            @else
+                <a href="{{ route('login') }}" class="btn btn-secondary me-2">Se connecter</a>
+                @if (Route::has('register'))
+                    <a href="{{ route('register') }}" class="btn btn-primary">S'inscrire</a>
+                @endif
+            @endauth
+        @endif
+
+        <br><br>
+
+        <a href="{{ route('tontines.index') }}" class="btn btn-outline-primary">
+            <i class="fas fa-piggy-bank"></i> Voir les tontines
+        </a>
+    </div>
+
+    <blockquote class="quote text-center mt-4 mb-5" style="color:black;">
+        "Seul, on va plus vite ; ensemble, on va plus loin." – Proverbe Africain
+    </blockquote>
+
 </body>
 </html>

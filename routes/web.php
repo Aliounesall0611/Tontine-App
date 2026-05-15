@@ -13,6 +13,22 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MembreTontineController;
 use App\Http\Controllers\MembreCotisationController;
 use App\Http\Controllers\MembreProfileController;
+use App\Models\User;
+use App\Models\Tontine;
+
+/*
+|--------------------------------------------------------------------------
+| Page d’accueil publique
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', function () {
+    // Compteurs simples pour la page d’accueil
+    $usersCount = User::count();
+    $tontinesCount = Tontine::count();
+
+    return view('home', compact('usersCount', 'tontinesCount'));
+})->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -26,13 +42,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 });
 
-// Inscription : ici tu peux choisir :
-// - soit tu laisses public (comme maintenant),
-// - soit tu la protèges derrière 'auth' et 'admin' plus tard.
-// Pour l'instant je la laisse telle quelle :
+// Inscription
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -43,7 +55,8 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::middleware('auth')->group(function () {
 
     // Tableau de bord ADMIN (utilisé pour les users role = 'admin')
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    // ⚠️ on le met maintenant sur /dashboard au lieu de /
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tableau de bord MEMBRE (users role = 'membre')
     Route::get('/membre/dashboard', [MembreDashboardController::class, 'index'])
@@ -52,11 +65,12 @@ Route::middleware('auth')->group(function () {
     // Détail d'une tontine pour un membre
     Route::get('/membre/tontine', [MembreTontineController::class, 'show'])
         ->name('membre.tontine.show');
-    //Historique des cotisations d'une tontine pour un membre
+
+    // Historique des cotisations d'une tontine pour un membre
     Route::get('/membre/cotisations', [MembreCotisationController::class, 'index'])
         ->name('membre.cotisations.index');
 
-    //Profile d'un membre
+    // Profile d'un membre
     Route::get('/membre/profile', [MembreProfileController::class, 'edit'])
         ->name('membre.profile.edit');
     Route::post('/membre/profile', [MembreProfileController::class, 'update'])

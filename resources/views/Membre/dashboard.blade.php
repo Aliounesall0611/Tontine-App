@@ -12,33 +12,33 @@
 
 <div class="row g-4 mb-4">
     <div class="col-sm-6 col-xl-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-100 bg-primary text-white">
             <div class="card-body">
-                <h6 class="text-uppercase text-secondary small mb-3">Total cotisé</h6>
+                <h6 class="text-uppercase small mb-3 opacity-75">Total cotisé</h6>
                 <h3 class="mb-0">{{ number_format($totalCotisations, 0, ',', ' ') }} FCFA</h3>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-100 bg-success text-white">
             <div class="card-body">
-                <h6 class="text-uppercase text-secondary small mb-3">Nombre de cotisations</h6>
+                <h6 class="text-uppercase small mb-3 opacity-75">Nombre de cotisations</h6>
                 <h3 class="mb-0">{{ $nbCotisations }}</h3>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-100 bg-info text-white">
             <div class="card-body">
-                <h6 class="text-uppercase text-secondary small mb-3">Moyenne par cotisation</h6>
+                <h6 class="text-uppercase small mb-3 opacity-75">Moyenne par cotisation</h6>
                 <h3 class="mb-0">{{ number_format($moyenneCotisations, 0, ',', ' ') }} FCFA</h3>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-100 bg-warning text-white">
             <div class="card-body">
-                <h6 class="text-uppercase text-secondary small mb-3">Prochain tour</h6>
+                <h6 class="text-uppercase small mb-3 opacity-75">Prochain tour</h6>
                 @if($prochainTour)
                     <p class="mb-1"><strong>Tour {{ $prochainTour->numero_tour }}</strong></p>
                     <p class="mb-0">{{ $prochainTour->date_tour }}</p>
@@ -58,19 +58,19 @@
             </div>
             <div class="card-body">
                 <dl class="row mb-0">
-                    <dt class="col-5 text-secondary">Email</dt>
+                    <dt class="col-5 text-secondary">Email:</dt>
                     <dd class="col-7">{{ $membre->email }}</dd>
 
-                    <dt class="col-5 text-secondary">Téléphone</dt>
+                    <dt class="col-5 text-secondary">Téléphone:</dt>
                     <dd class="col-7">{{ $membre->telephone }}</dd>
 
-                    <dt class="col-5 text-secondary">CNI</dt>
+                    <dt class="col-5 text-secondary">CNI:</dt>
                     <dd class="col-7">{{ $membre->cni }}</dd>
 
-                    <dt class="col-5 text-secondary">Adresse</dt>
+                    <dt class="col-5 text-secondary">Adresse:</dt>
                     <dd class="col-7">{{ $membre->adresse ?? 'Non renseignée' }}</dd>
 
-                    <dt class="col-5 text-secondary">Date de naissance</dt>
+                    <dt class="col-5 text-secondary">Date de naissance:</dt>
                     <dd class="col-7">{{ $membre->date_naissance ?? 'Non renseignée' }}</dd>
                 </dl>
             </div>

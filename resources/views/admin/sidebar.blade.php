@@ -1,4 +1,4 @@
-<div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
+<div class="sidebar app-sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
   <div
     class="offcanvas-md offcanvas-end bg-body-tertiary"
     tabindex="-1"
@@ -20,6 +20,32 @@
 
     <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
 
+        {{-- Icone Avatar --}}
+        @php
+          use Illuminate\Support\Facades\Auth;
+          $admin = Auth::user();
+      @endphp
+
+      {{-- AVATAR + NOM ADMIN --}}
+      <div class="px-3 mb-3">
+        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+          <div class="avatar-circle bg-light d-flex align-items-center justify-content-center" style="width: 90px;height:90px;">
+            <img
+              src="{{ asset('avatar1.png') }}"
+              alt="Avatar administrateur"
+              style="width: 100%; height:100%; object-fit: cover; display: block;"
+            >
+          </div>
+          <div>
+            <div class="fw-semibold">
+              {{ $admin?->nom ?? $admin?->name ?? 'Admin' }} {{ $admin?->prenom ?? '' }}
+            </div>
+            <div class="text-muted small">Espace administrateur</div>
+          </div>
+        </div>
+      </div>
+
+
       {{-- MENU PRINCIPAL --}}
       <ul class="nav flex-column mb-2">
         {{-- Tableau de bord --}}
@@ -37,7 +63,7 @@
       </ul>
 
       {{-- GESTION TONTINES & PARTICIPANTS --}}
-      <div class="px-3 mt-3 mb-1 text-muted text-uppercase small">
+      <div class="app-sidebar-section-title">
         Gestion tontines & participants
       </div>
 
@@ -109,7 +135,7 @@
       </ul>
 
       {{-- TOURS & COTISATIONS --}}
-      <div class="px-3 mt-3 mb-1 text-muted text-uppercase small">
+      <div class="app-sidebar-section-title">
         Tours & cotisations
       </div>
 
@@ -144,7 +170,7 @@
       <hr class="my-3">
 
       {{-- COMPTE & DÉCONNEXION --}}
-      <div class="px-3 mb-1 text-muted text-uppercase small">
+      <div class="app-sidebar-section-title">
         Compte
       </div>
 
