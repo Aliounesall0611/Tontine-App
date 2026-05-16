@@ -3,69 +3,147 @@
 <head>
     <meta charset="utf-8" />
     <title>Inscription - UADB Tontine</title>
+
     <link href="{{ asset('dist/css/bootstrap.min.css') }}" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-light">
+<body
+    style="
+        margin:0;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background: url('{{ asset('connexion.webp') }}') no-repeat center center fixed;
+        background-size: cover;
+    "
+>
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-4">
-            <h1 class="h4 mb-3 text-center">Créer un compte admin</h1>
+    {{-- Overlay sombre pour lisibilité --}}
+    <div class="w-100 h-100 position-absolute top-0 start-0"
+         style="background: rgba(0,0,0,0.4); z-index: 1;">
+    </div>
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $erreur)
-                            <li>{{ $erreur }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
 
-            <form method="POST" action="{{ route('register.post') }}" class="card card-body">
-                @csrf
-
-                <div class="mb-3">
-                    <label for="name" class="form-label">Nom complet</label>
-                    <input type="text" name="name" id="name"
-                           class="form-control @error('name') is-invalid @enderror"
-                           value="{{ old('name') }}" required autofocus>
-                </div>
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Adresse email</label>
-                    <input type="email" name="email" id="email"
-                           class="form-control @error('email') is-invalid @enderror"
-                           value="{{ old('email') }}" required>
+                <div class="text-center mb-4 text-white">
+                    <div class="mb-2">
+                        <i class="fa-solid fa-user-shield fa-2x"></i>
+                    </div>
+                    <h1 class="h4 fw-bold mb-1">UADB Tontine</h1>
                 </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Mot de passe</label>
-                    <input type="password" name="password" id="password"
-                           class="form-control @error('password') is-invalid @enderror"
-                           required>
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $erreur)
+                                <li>{{ $erreur }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <div class="card shadow-lg border-0"
+                     style="background: rgba(255,255,255,0.95); backdrop-filter: blur(3px);">
+                    <div class="card-body p-4">
+
+                        <h2 class="h5 mb-3 text-center">Créer un compte admin</h2>
+
+                        <form method="POST" action="{{ route('register.post') }}">
+                            @csrf
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nom complet</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa-regular fa-user"></i>
+                                    </span>
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        id="name"
+                                        class="form-control @error('name') is-invalid @enderror"
+                                        value="{{ old('name') }}"
+                                        required
+                                        autofocus
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Adresse email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </span>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        id="email"
+                                        class="form-control @error('email') is-invalid @enderror"
+                                        value="{{ old('email') }}"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Mot de passe</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </span>
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        id="password"
+                                        class="form-control @error('password') is-invalid @enderror"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password_confirmation" class="form-label">
+                                    Confirmer le mot de passe
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </span>
+                                    <input
+                                        type="password"
+                                        name="password_confirmation"
+                                        id="password_confirmation"
+                                        class="form-control"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 mb-2 mt-1">
+                                <i class="fa-solid fa-user-plus me-1"></i>
+                                S'inscrire
+                            </button>
+
+                            <a href="{{ route('login') }}" class="btn btn-link w-100">
+                                <i class="fa-solid fa-arrow-right-to-bracket me-1"></i>
+                                Déjà un compte ? Se connecter
+                            </a>
+                        </form>
+                    </div>
                 </div>
 
-                <div class="mb-3">
-                    <label for="password_confirmation" class="form-label">
-                        Confirmer le mot de passe
-                    </label>
-                    <input type="password" name="password_confirmation" id="password_confirmation"
-                           class="form-control" required>
-                </div>
-
-                <button type="submit" class="btn btn-success w-100 mb-2">
-                    S'inscrire
-                </button>
-
-                <a href="{{ route('login') }}" class="btn btn-link w-100">
-                    Déjà un compte ? Se connecter
-                </a>
-            </form>
+                <p class="text-center text-white-50 mt-3 small">
+                    &copy; {{ date('Y') }} UADB Tontine
+                </p>
+            </div>
         </div>
     </div>
-</div>
 
-<script src="{{ asset('dist/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('dist/js/bootstrap.bundle.min.js') }}"></script>
 </body>
 </html>
