@@ -11,9 +11,19 @@ class TourController extends Controller
 {
     /**
      * Afficher la liste des tours.
+     *
+     * Resource method : index()
+     *
+     * On affiche les tours avec :
+     * - la tontine associée
+     * - le bénéficiaire (membre) associé
+     * - un tri par tontine, puis par numéro de tour
+     * - une pagination.
      */
     public function index()
     {
+        // with('tontine', 'beneficiaire') charge les relations pour ne pas faire
+        // de requêtes supplémentaires dans la vue (eager loading). [web:280]
         $tours = Tour::with('tontine', 'beneficiaire')
             ->orderBy('tontine_id')
             ->orderBy('numero_tour')
@@ -24,6 +34,13 @@ class TourController extends Controller
 
     /**
      * Afficher le formulaire de création d'un tour.
+     *
+     * Resource method : create()
+     *
+     * On récupère :
+     * - toutes les tontines
+     * - tous les membres
+     * pour les proposer dans des <select>.
      */
     public function create()
     {
@@ -35,31 +52,44 @@ class TourController extends Controller
 
     /**
      * Enregistrer un nouveau tour.
+     *
+     * Resource method : store()
+     *
+     * Étapes :
+     * 1. Valider les données.
+     * 2. (Optionnel) Vérifier que le bénéficiaire choisi appartient bien à la tontine.
+     * 3. Créer le tour.
      */
     public function store(Request $request)
     {
+        // 1. Validation des données provenant du formulaire
         $validated = $request->validate([
-            'tontine_id'      => 'required|exists:tontines,id',
+            'tontine_id'      => 'required|exists:tontines,id', // doit pointer sur une tontine existante [web:196][web:194]
             'numero_tour'     => 'required|integer|min:1',
             'date_tour'       => 'nullable|date',
-            'beneficiaire_id' => 'nullable|exists:membres,id',
+            'beneficiaire_id' => 'nullable|exists:membres,id', // si rempli, doit exister dans membres
         ]);
 
-        // Optionnel mais logique : vérifier que le bénéficiaire appartient à la tontine
+        // 2. Vérifier que le bénéficiaire appartient bien à la tontine choisie
+        //    (logique métier pour éviter les incohérences)
         if (! empty($validated['beneficiaire_id'])) {
+            // On récupère la tontine choisie
             $tontine = Tontine::findOrFail($validated['tontine_id']);
 
+            // On teste si ce membre fait bien partie des membres de cette tontine
             $isMemberOfTontine = $tontine->membres()
                 ->where('membres.id', $validated['beneficiaire_id'])
-                ->exists();
+                ->exists(); // renvoie true si la relation existe [web:280][web:282]
 
             if (! $isMemberOfTontine) {
+                // Si le membre ne fait pas partie de la tontine, on renvoie une erreur
                 return back()
                     ->withErrors(['beneficiaire_id' => "Ce membre n'appartient pas à cette tontine."])
                     ->withInput();
             }
         }
 
+        // 3. Création du tour en base de données
         Tour::create($validated);
 
         return redirect()
@@ -68,10 +98,17 @@ class TourController extends Controller
     }
 
     /**
-     * Afficher le détail d'un tour (optionnel pour le TP).
+     * Afficher le détail d'un tour.
+     *
+     * Resource method : show()
+     *
+     * On affiche un tour avec :
+     * - sa tontine
+     * - son bénéficiaire (si défini).
      */
     public function show(Tour $tour)
     {
+        // Charger les relations nécessaires pour l'affichage
         $tour->load('tontine', 'beneficiaire');
 
         return view('admin.pages.tours.show', compact('tour'));
@@ -79,6 +116,13 @@ class TourController extends Controller
 
     /**
      * Afficher le formulaire d'édition d'un tour.
+     *
+     * Resource method : edit()
+     *
+     * On fournit :
+     * - le tour à modifier
+     * - la liste des tontines
+     * - la liste des membres.
      */
     public function edit(Tour $tour)
     {
@@ -89,10 +133,18 @@ class TourController extends Controller
     }
 
     /**
-     * Mettre à jour un tour.
+     * Mettre à jour un tour existant.
+     *
+     * Resource method : update()
+     *
+     * On reprend la même logique que dans store() :
+     * 1. Validation.
+     * 2. Vérification que le bénéficiaire appartient à la tontine.
+     * 3. Mise à jour de l'enregistrement.
      */
     public function update(Request $request, Tour $tour)
     {
+        // 1. Validation des nouvelles valeurs
         $validated = $request->validate([
             'tontine_id'      => 'required|exists:tontines,id',
             'numero_tour'     => 'required|integer|min:1',
@@ -100,6 +152,7 @@ class TourController extends Controller
             'beneficiaire_id' => 'nullable|exists:membres,id',
         ]);
 
+        // 2. Vérification optionnelle de cohérence (bénéficiaire ∈ tontine)
         if (! empty($validated['beneficiaire_id'])) {
             $tontine = Tontine::findOrFail($validated['tontine_id']);
 
@@ -114,6 +167,7 @@ class TourController extends Controller
             }
         }
 
+        // 3. Mise à jour du tour
         $tour->update($validated);
 
         return redirect()
@@ -123,6 +177,12 @@ class TourController extends Controller
 
     /**
      * Supprimer un tour.
+     *
+     * Resource method : destroy()
+     *
+     * Supprime l'enregistrement de la table "tours".
+     * (Tu peux éventuellement vérifier s'il est utilisé dans des calculs
+     * avant de le supprimer, selon la logique métier.)
      */
     public function destroy(Tour $tour)
     {

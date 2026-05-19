@@ -1,16 +1,18 @@
 @extends('admin.app')
+{{-- Layout principal admin. --}}
 
 @section('contenu')
 <div class="pt-3 pb-2 mb-3 border-bottom">
     <h1 class="h2">Tableau de bord</h1>
 </div>
 
-{{-- Statistiques globales --}}
+{{-- Statistiques globales (cartes de chiffres clés) --}}
 <div class="row mb-4">
     <div class="col-md-3">
         <div class="card text-bg-primary mb-3">
             <div class="card-body">
                 <h5 class="card-title">Membres</h5>
+                {{-- Nombre total de membres (calculé dans le contrôleur) --}}
                 <p class="card-text display-6">{{ $totalMembres }}</p>
             </div>
         </div>
@@ -38,13 +40,15 @@
         <div class="card text-bg-warning mb-3">
             <div class="card-body">
                 <h5 class="card-title">Total cotisations</h5>
-                <p class="card-text display-6">{{ $totalCotisations }} FCFA</p>
+                <p class="card-text display-6">
+                    {{ $totalCotisations }} FCFA
+                </p>
             </div>
         </div>
     </div>
 </div>
 
-{{-- Stats cotisations récentes --}}
+{{-- Statistiques de cotisations récentes --}}
 <div class="row mb-4">
     <div class="col-md-6">
         <div class="card border-secondary mb-3">
@@ -66,8 +70,7 @@
 </div>
 
 <div class="row">
-
-    {{-- Dernières cotisations --}}
+    {{-- Dernières cotisations enregistrées --}}
     <div class="col-md-6 mb-4">
         <div class="card">
             <div class="card-header">
@@ -85,16 +88,24 @@
                             </tr>
                         </thead>
                         <tbody>
+                            {{-- On parcourt la collection $derniereCotisations,
+                               déjà chargée avec les relations membre et tontine dans le contrôleur. [web:390][web:392] --}}
                             @forelse($derniereCotisations as $cotisation)
                                 <tr>
-                                    <td>{{ $cotisation->membre->nom ?? '-' }} {{ $cotisation->membre->prenom ?? '' }}</td>
+                                    <td>
+                                        {{ $cotisation->membre->nom ?? '-' }}
+                                        {{ $cotisation->membre->prenom ?? '' }}
+                                    </td>
                                     <td>{{ $cotisation->tontine->nom ?? '-' }}</td>
                                     <td>{{ $cotisation->montant }} FCFA</td>
+                                    {{-- Tu peux éventuellement formater date_paiement avec Carbon comme ailleurs. --}}
                                     <td>{{ $cotisation->date_paiement }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-center">Aucune cotisation enregistrée.</td>
+                                    <td colspan="4" class="text-center">
+                                        Aucune cotisation enregistrée.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -104,7 +115,7 @@
         </div>
     </div>
 
-    {{-- Prochains tours --}}
+    {{-- Prochains tours à venir --}}
     <div class="col-md-6 mb-4">
         <div class="card">
             <div class="card-header">
@@ -137,7 +148,9 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-center">Aucun tour à venir.</td>
+                                    <td colspan="4" class="text-center">
+                                        Aucun tour à venir.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -146,10 +159,9 @@
             </div>
         </div>
     </div>
-
 </div>
 
-{{-- Tontines récentes --}}
+{{-- Tontines récemment créées --}}
 <div class="row mb-4">
     <div class="col-12">
         <div class="card">
@@ -175,7 +187,9 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="text-center">Aucune tontine trouvée.</td>
+                                    <td colspan="3" class="text-center">
+                                        Aucune tontine trouvée.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>

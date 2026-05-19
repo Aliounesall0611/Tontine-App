@@ -8,18 +8,23 @@
         <h1 class="h2 mb-1">Liste des membres</h1>
         <p class="text-muted mb-0">Gérez les membres de toutes vos tontines depuis un tableau clair.</p>
     </div>
-    <a href="{{ route('membres.create') }}" class="btn btn-primary mt-3 mt-md-0">+ Ajouter un membre</a>
+    <a href="{{ route('membres.create') }}" class="btn btn-primary btn-sm mt-3 mt-md-0">
+        <i class="bi bi-plus-circle me-1"></i> Ajouter un membre
+    </a>
 </div>
 
 @if (session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
 @endif
 
-<div class="card shadow-sm">
+<div class="card shadow-sm border-0">
     <div class="card-body p-0">
         @if($membres->count())
             <div class="table-responsive">
-                <table class="table table-hover mb-0">
+                <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>Nom</th>
@@ -33,18 +38,27 @@
                     <tbody>
                         @foreach($membres as $membre)
                             <tr>
-                                <td>{{ $membre->nom }}</td>
+                                <td class="fw-semibold">{{ $membre->nom }}</td>
                                 <td>{{ $membre->prenom }}</td>
                                 <td>{{ $membre->telephone }}</td>
                                 <td>{{ $membre->cni }}</td>
                                 <td>{{ $membre->tontine?->nom ?? '—' }}</td>
                                 <td class="text-end">
-                                    <a href="{{ route('membres.show', $membre) }}" class="btn btn-sm btn-info me-1">Détails</a>
-                                    <a href="{{ route('membres.edit', $membre) }}" class="btn btn-sm btn-warning me-1">Éditer</a>
-                                    <form action="{{ route('membres.destroy', $membre) }}" method="POST" class="d-inline" onsubmit="return confirm('Supprimer ce membre ?');">
+                                    <a href="{{ route('membres.show', $membre) }}" class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ route('membres.edit', $membre) }}" class="btn btn-sm btn-outline-warning me-1">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form action="{{ route('membres.destroy', $membre) }}"
+                                          method="POST"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Supprimer ce membre ?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="btn btn-sm btn-danger" type="submit">Supprimer</button>
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
                                     </form>
                                 </td>
                             </tr>
@@ -59,6 +73,8 @@
 </div>
 
 @if($membres->hasPages())
-    <div class="mt-3">{{ $membres->links() }}</div>
+    <div class="mt-3 d-flex justify-content-end">
+        {{ $membres->links() }}
+    </div>
 @endif
 @endsection

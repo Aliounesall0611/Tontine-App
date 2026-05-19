@@ -4,9 +4,13 @@
     <meta charset="utf-8" />
     <title>Connexion - UADB Tontine</title>
 
+    {{-- CSS Bootstrap --}}
     <link href="{{ asset('dist/css/bootstrap.min.css') }}" rel="stylesheet" />
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {{-- Font Awesome pour les icônes du formulaire --}}
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
 </head>
 <body
     style="
@@ -19,16 +23,17 @@
         background-size: cover;
     "
 >
-
-    {{-- Overlay sombre léger pour lisibilité --}}
-    <div class="w-100 h-100 position-absolute top-0 start-0"
-         style="background: rgba(0,0,0,0.4); z-index: 1;">
-    </div>
+    {{-- Overlay sombre pour améliorer la lisibilité sur l’image de fond --}}
+    <div
+        class="w-100 h-100 position-absolute top-0 start-0"
+        style="background: rgba(0,0,0,0.4); z-index: 1;"
+    ></div>
 
     <div class="container position-relative" style="z-index: 2;">
         <div class="row justify-content-center">
             <div class="col-md-5 col-lg-4">
 
+                {{-- Logo + titre de l’app --}}
                 <div class="text-center mb-4 text-white">
                     <div class="mb-2">
                         <i class="fa-solid fa-piggy-bank fa-2x"></i>
@@ -37,12 +42,14 @@
                     <p class="mb-0 small">Connectez-vous à votre espace de travail !</p>
                 </div>
 
+                {{-- Message de succès (ex: après inscription) --}}
                 @if (session('success'))
                     <div class="alert alert-success">
                         {{ session('success') }}
                     </div>
                 @endif
 
+                {{-- Erreurs de validation globales --}}
                 @if ($errors->any())
                     <div class="alert alert-danger">
                         <ul class="mb-0">
@@ -53,15 +60,18 @@
                     </div>
                 @endif
 
-                <div class="card shadow-lg border-0"
-                     style="background: rgba(255,255,255,0.95); backdrop-filter: blur(3px);">
+                {{-- Carte contenant le formulaire de connexion --}}
+                <div
+                    class="card shadow-lg border-0"
+                    style="background: rgba(255,255,255,0.95); backdrop-filter: blur(3px);"
+                >
                     <div class="card-body p-4">
-
                         <h2 class="h5 mb-3 text-center">Se connecter</h2>
 
                         <form method="POST" action="{{ route('login.post') }}">
                             @csrf
 
+                            {{-- Champ email --}}
                             <div class="mb-3">
                                 <label for="email" class="form-label">Adresse email</label>
                                 <div class="input-group">
@@ -80,6 +90,7 @@
                                 </div>
                             </div>
 
+                            {{-- Champ mot de passe --}}
                             <div class="mb-3">
                                 <label for="password" class="form-label">Mot de passe</label>
                                 <div class="input-group">
@@ -96,11 +107,13 @@
                                 </div>
                             </div>
 
+                            {{-- Bouton de connexion --}}
                             <button type="submit" class="btn btn-primary w-100 mt-2">
                                 <i class="fa-solid fa-right-to-bracket me-1"></i>
                                 Se connecter
                             </button>
 
+                            {{-- Lien vers inscription --}}
                             <a href="{{ route('register') }}" class="btn btn-link w-100 mt-2">
                                 <i class="fa-solid fa-user-plus me-1"></i>
                                 Créer un compte
@@ -109,6 +122,7 @@
                     </div>
                 </div>
 
+                {{-- Footer simple --}}
                 <p class="text-center text-white-50 mt-3 small">
                     &copy; {{ date('Y') }} UADB Tontine
                 </p>
@@ -116,6 +130,7 @@
         </div>
     </div>
 
+    {{-- JS Bootstrap --}}
     <script src="{{ asset('dist/js/bootstrap.bundle.min.js') }}"></script>
 </body>
 </html>

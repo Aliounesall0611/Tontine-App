@@ -1,6 +1,6 @@
-<div class="sidebar app-sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
+<div class="sidebar app-sidebar app-sidebar-primary border-right col-md-3 col-lg-2 p-0 shadow">
   <div
-    class="offcanvas-md offcanvas-end bg-body-tertiary"
+    class="offcanvas-md offcanvas-end"
     tabindex="-1"
     id="sidebarMenu"
     aria-labelledby="sidebarMenuLabel"
@@ -11,7 +11,7 @@
       </h5>
       <button
         type="button"
-        class="btn-close"
+        class="btn-close btn-close-white"
         data-bs-dismiss="offcanvas"
         data-bs-target="#sidebarMenu"
         aria-label="Close"
@@ -20,38 +20,42 @@
 
     <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
 
-        {{-- Icone Avatar --}}
-        @php
+      @php
           use Illuminate\Support\Facades\Auth;
           $admin = Auth::user();
       @endphp
 
-      {{-- AVATAR + NOM ADMIN --}}
+      {{-- Bloc avatar + infos administrateur connecté --}}
       <div class="px-3 mb-3">
-        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
-          <div class="avatar-circle bg-light d-flex align-items-center justify-content-center" style="width: 90px;height:90px;">
+        <div class="d-flex align-items-center gap-3 pb-3 border-bottom border-light-subtle">
+          <a
+            href="{{ route('profile.edit') }}"
+            class="rounded-circle overflow-hidden bg-light d-flex align-items-center justify-content-center"
+            style="width: 90px; height: 90px; text-decoration: none;"
+          >
             <img
               src="{{ asset('avatar1.png') }}"
               alt="Avatar administrateur"
-              style="width: 100%; height:100%; object-fit: cover; display: block;"
+              class="img-fluid"
             >
-          </div>
+          </a>
+
           <div>
-            <div class="fw-semibold">
-              {{ $admin?->nom ?? $admin?->name ?? 'Admin' }} {{ $admin?->prenom ?? '' }}
-            </div>
-            <div class="text-muted small">Espace administrateur</div>
+            <a href="{{ route('profile.edit') }}" class="text-decoration-none">
+              <div class="fw-semibold">
+                {{ $admin?->nom ?? $admin?->name ?? 'Admin' }} {{ $admin?->prenom ?? '' }}
+              </div>
+              <div class="text-muted small">Espace administrateur</div>
+            </a>
           </div>
         </div>
       </div>
 
-
       {{-- MENU PRINCIPAL --}}
       <ul class="nav flex-column mb-2">
-        {{-- Tableau de bord --}}
         <li class="nav-item">
           <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('dashboard') ? 'active fw-semibold' : 'text-primary' }}"
+            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('dashboard') ? 'active' : '' }}"
             href="{{ route('dashboard') }}"
           >
             <svg class="bi" aria-hidden="true">
@@ -63,122 +67,255 @@
       </ul>
 
       {{-- GESTION TONTINES & PARTICIPANTS --}}
-      <div class="app-sidebar-section-title">
-        Gestion tontines & participants
-      </div>
+      <ul class="nav flex-column mb-2" id="sidebar-accordion">
 
-      <ul class="nav flex-column mb-2">
-        {{-- Tontines --}}
+        {{-- Tontines + sous-menus --}}
         <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('tontines.*') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('tontines.index') }}"
+          <button
+            class="nav-link nav-link-toggle d-flex align-items-center justify-content-between w-100 border-0 bg-transparent px-3"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#submenu-tontines"
+            aria-expanded="{{ request()->routeIs('tontines.*') ? 'true' : 'false' }}"
+            aria-controls="submenu-tontines"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#cart"></use>
-            </svg>
-            <span>Tontines</span>
-          </a>
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-piggy-bank"></i>
+              <span>Tontines</span>
+            </span>
+
+            <span class="chevron">
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </button>
+
+          <div
+            id="submenu-tontines"
+            class="collapse {{ request()->routeIs('tontines.*') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-accordion"
+          >
+            <ul class="nav flex-column ms-3 mb-2">
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tontines.index') ? 'active' : '' }}"
+                  href="{{ route('tontines.index') }}"
+                >
+                  <i class="bi bi-list-ul"></i>
+                  <span>Liste des tontines</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tontines.create') ? 'active' : '' }}"
+                  href="{{ route('tontines.create') }}"
+                >
+                  <i class="bi bi-plus-circle"></i>
+                  <span>Ajouter une tontine</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
 
-        {{-- Organisateurs --}}
+        {{-- Organisateurs + sous-menus --}}
         <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('organisateurs.*') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('organisateurs.index') }}"
+          <button
+            class="nav-link nav-link-toggle d-flex align-items-center justify-content-between w-100 border-0 bg-transparent px-3"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#submenu-organisateurs"
+            aria-expanded="{{ request()->routeIs('organisateurs.*') ? 'true' : 'false' }}"
+            aria-controls="submenu-organisateurs"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#people"></use>
-            </svg>
-            <span>Organisateurs</span>
-          </a>
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-people-fill"></i>
+              <span>Organisateurs</span>
+            </span>
+            <span class="chevron">
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </button>
+
+          <div
+            id="submenu-organisateurs"
+            class="collapse {{ request()->routeIs('organisateurs.*') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-accordion"
+          >
+            <ul class="nav flex-column ms-3 mb-2">
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('organisateurs.index') ? 'active' : '' }}"
+                  href="{{ route('organisateurs.index') }}"
+                >
+                  <i class="bi bi-list-check"></i>
+                  <span>Liste des organisateurs</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('organisateurs.create') ? 'active' : '' }}"
+                  href="{{ route('organisateurs.create') }}"
+                >
+                  <i class="bi bi-person-plus"></i>
+                  <span>Ajouter un organisateur</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
 
-        {{-- Ajouter un organisateur --}}
+        {{-- Membres + sous-menus --}}
         <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('organisateurs.create') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('organisateurs.create') }}"
+          <button
+            class="nav-link nav-link-toggle d-flex align-items-center justify-content-between w-100 border-0 bg-transparent px-3"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#submenu-membres"
+            aria-expanded="{{ request()->routeIs('membres.*') ? 'true' : 'false' }}"
+            aria-controls="submenu-membres"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#plus-circle"></use>
-            </svg>
-            <span>Nouvel organisateur</span>
-          </a>
-        </li>
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-lines-fill"></i>
+              <span>Membres</span>
+            </span>
+            <span class="chevron">
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </button>
 
-        {{-- Membres (liste) --}}
-        <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('membres.*') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('membres.index') }}"
+          <div
+            id="submenu-membres"
+            class="collapse {{ request()->routeIs('membres.*') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-accordion"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#person-lines-fill"></use>
-            </svg>
-            <span>Membres</span>
-          </a>
-        </li>
-
-        {{-- Ajouter un membre --}}
-        <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('membres.create') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('membres.create') }}"
-          >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#person-plus"></use>
-            </svg>
-            <span>Nouveau membre</span>
-          </a>
+            <ul class="nav flex-column ms-3 mb-2">
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('membres.index') ? 'active' : '' }}"
+                  href="{{ route('membres.index') }}"
+                >
+                  <i class="bi bi-people"></i>
+                  <span>Liste des membres</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('membres.create') ? 'active' : '' }}"
+                  href="{{ route('membres.create') }}"
+                >
+                  <i class="bi bi-person-plus"></i>
+                  <span>Ajouter un membre</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
       </ul>
 
       {{-- TOURS & COTISATIONS --}}
-      <div class="app-sidebar-section-title">
-        Tours & cotisations
-      </div>
-
-      <ul class="nav flex-column mb-3">
-        {{-- Cotisations --}}
+      <ul class="nav flex-column mb-3" id="sidebar-accordion-2">
+        {{-- Cotisations + sous-menus --}}
         <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('cotisations.*') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('cotisations.index') }}"
+          <button
+            class="nav-link nav-link-toggle d-flex align-items-center justify-content-between w-100 border-0 bg-transparent px-3"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#submenu-cotisations"
+            aria-expanded="{{ request()->routeIs('cotisations.*') ? 'true' : 'false' }}"
+            aria-controls="submenu-cotisations"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#wallet2"></use>
-            </svg>
-            <span>Cotisations</span>
-          </a>
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-wallet2"></i>
+              <span>Cotisations</span>
+            </span>
+            <span class="chevron">
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </button>
+
+          <div
+            id="submenu-cotisations"
+            class="collapse {{ request()->routeIs('cotisations.*') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-accordion-2"
+          >
+            <ul class="nav flex-column ms-3 mb-2">
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('cotisations.index') ? 'active' : '' }}"
+                  href="{{ route('cotisations.index') }}"
+                >
+                  <i class="bi bi-list-ul"></i>
+                  <span>Liste des cotisations</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('cotisations.create') ? 'active' : '' }}"
+                  href="{{ route('cotisations.create') }}"
+                >
+                  <i class="bi bi-plus-circle"></i>
+                  <span>Ajouter une cotisation</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
 
-        {{-- Gestion des tours --}}
+        {{-- Tours + sous-menus --}}
         <li class="nav-item">
-          <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('tours.*') ? 'active fw-semibold' : 'text-primary' }}"
-            href="{{ route('tours.index') }}"
+          <button
+            class="nav-link nav-link-toggle d-flex align-items-center justify-content-between w-100 border-0 bg-transparent px-3"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#submenu-tours"
+            aria-expanded="{{ request()->routeIs('tours.*') ? 'true' : 'false' }}"
+            aria-controls="submenu-tours"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#graph-up"></use>
-            </svg>
-            <span>Gestion des tours</span>
-          </a>
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-graph-up"></i>
+              <span>Tours</span>
+            </span>
+            <span class="chevron">
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </button>
+
+          <div
+            id="submenu-tours"
+            class="collapse {{ request()->routeIs('tours.*') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-accordion-2"
+          >
+            <ul class="nav flex-column ms-3 mb-2">
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tours.index') ? 'active' : '' }}"
+                  href="{{ route('tours.index') }}"
+                >
+                  <i class="bi bi-list-stars"></i>
+                  <span>Liste des tours</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tours.create') ? 'active' : '' }}"
+                  href="{{ route('tours.create') }}"
+                >
+                  <i class="bi bi-plus-circle"></i>
+                  <span>Ajouter un tour</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
       </ul>
 
       <hr class="my-3">
 
       {{-- COMPTE & DÉCONNEXION --}}
-      <div class="app-sidebar-section-title">
-        Compte
-      </div>
-
       <ul class="nav flex-column mb-auto">
-        {{-- Mon compte --}}
         <li class="nav-item">
           <a
-            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('profile.edit') ? 'active fw-semibold' : 'text-primary' }}"
+            class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
             href="{{ route('profile.edit') }}"
           >
             <svg class="bi" aria-hidden="true">
@@ -188,7 +325,6 @@
           </a>
         </li>
 
-        {{-- Déconnexion --}}
         <li class="nav-item">
           <form action="{{ route('logout') }}" method="POST" class="mt-1">
             @csrf
@@ -204,7 +340,6 @@
           </form>
         </li>
       </ul>
-
     </div>
   </div>
 </div>

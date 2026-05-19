@@ -11,8 +11,20 @@ class Membre extends Model
 {
     use HasFactory;
 
+    /**
+     * Nom de la table associée à ce modèle.
+     *
+     * Ici on précise "membres" explicitement, même si Laravel
+     * l'aurait deviné à partir du nom "Membre".
+     */
     protected $table = 'membres';
 
+    /**
+     * Attributs pouvant être remplis en masse (mass assignment).
+     *
+     * Quand on fait Membre::create($data), seuls ces champs
+     * sont pris en compte. [web:298][web:7]
+     */
     protected $fillable = [
         'nom',
         'prenom',
@@ -25,7 +37,14 @@ class Membre extends Model
     ];
 
     /**
-     * Un membre appartient à UNE tontine.
+     * Relation : un membre appartient à UNE tontine.
+     *
+     * Type : many-to-one (plusieurs membres pour une tontine).
+     * - Clé étrangère : tontine_id sur la table "membres".
+     * - Modèle parent : Tontine.
+     *
+     * Exemple d'utilisation :
+     *   $membre->tontine->nom
      */
     public function tontine(): BelongsTo
     {
@@ -33,7 +52,15 @@ class Membre extends Model
     }
 
     /**
-     * Un membre a plusieurs cotisations.
+     * Relation : un membre a plusieurs cotisations.
+     *
+     * Type : one-to-many.
+     * - Clé étrangère : membre_id sur la table "cotisations".
+     * - Modèle enfant : Cotisation.
+     *
+     * Exemple :
+     *   $membre->cotisations  // collection de toutes ses cotisations
+     *   $membre->cotisations()->sum('montant')
      */
     public function cotisations(): HasMany
     {
@@ -41,13 +68,33 @@ class Membre extends Model
     }
 
     /**
-     * Un membre peut être bénéficiaire de plusieurs tours.
+     * Relation : un membre peut être bénéficiaire de plusieurs tours.
+     *
+     * Type : one-to-many.
+     * - Clé étrangère : beneficiaire_id sur la table "tours".
+     * - Modèle enfant : Tour.
+     *
+     * Exemple :
+     *   $membre->toursBeneficiaire // tous les tours où il reçoit la cagnotte
      */
     public function toursBeneficiaire(): HasMany
     {
         return $this->hasMany(Tour::class, 'beneficiaire_id');
     }
 
+    /**
+     * Relation : un membre est lié à un utilisateur (User) pour la connexion.
+     *
+     * Type : one-to-one (hasOne).
+     * - Clé étrangère : membre_id sur la table "users"
+     *   (supposé par défaut par Laravel : users.membre_id). [web:280][web:304]
+     *
+     * Cette relation est l'inverse de :
+     *   User::belongsTo(Membre::class, 'membre_id');
+     *
+     * Exemple :
+     *   $membre->user->email
+     */
     public function user()
     {
         return $this->hasOne(User::class);

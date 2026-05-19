@@ -4,7 +4,7 @@
     $membre = $user?->membre;
 @endphp
 
-<div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
+<div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary shadow">
   <div
     class="offcanvas-md offcanvas-end bg-body-tertiary"
     tabindex="-1"
@@ -25,23 +25,32 @@
     </div>
 
     <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
-      <div class="px-3 mb-3">
-        <div class="d-flex align-items-center gap-3 pb-3 border-bottom ">
-          <div class="rounded-circle overflow-hidden bg-light d-flex align-items-center justify-content-center " style="width: 90px; height: 90px;">
-            <img
-        src="{{ asset('avatar1.png') }}"
-        alt="Avatar"
-        class="img-fluid"
+  <div class="px-3 mb-3">
+    <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
 
-      >
-        {{--      <span class="fw-bold">{{ strtoupper(substr($membre?->nom ?? 'U', 0, 1)) }}</span> --}}
+      {{-- Avatar membre cliquable --}}
+      <a href="{{ route('membre.profile.edit') }}"
+         class="rounded-circle overflow-hidden bg-light d-flex align-items-center justify-content-center"
+         style="width: 90px; height: 90px; text-decoration: none;">
+        <img
+          src="{{ asset('avatar1.png') }}"
+          alt="Avatar membre"
+          class="img-fluid"
+        >
+      </a>
+
+      {{-- Nom + libellé espace membre (cliquable aussi) --}}
+      <div>
+        <a href="{{ route('membre.profile.edit') }}" class="text-decoration-none">
+          <div class="fw-semibold">
+            {{ $membre?->nom ?? 'Membre' }} {{ $membre?->prenom }}
           </div>
-          <div>
-            <div class="fw-semibold">{{ $membre?->nom ?? 'Membre' }} {{ $membre?->prenom }}</div>
-            <div class="text-muted small">Espace membre</div>
-          </div>
-        </div>
+          <div class="text-muted small">Espace membre</div>
+        </a>
       </div>
+
+    </div>
+  </div>
 
       {{-- MENU PRINCIPAL MEMBRE --}}
       <ul class="nav flex-column mb-2">
@@ -71,9 +80,7 @@
         class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('membre.tontine.show') ? 'active fw-semibold' : 'text-primary' }}"
         href="{{ route('membre.tontine.show', $membre->tontine->id) }}"
       >
-        <svg class="bi" aria-hidden="true">
-          <use xlink:href="#cart"></use>
-        </svg>
+         <i class="bi bi-piggy-bank me-1"></i>
         <span>Détails de la tontine</span>
       </a>
     @else
@@ -98,9 +105,7 @@
       class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('membre.cotisations.index') ? 'active fw-semibold' : 'text-primary' }}"
       href="{{ route('membre.cotisations.index') }}"
     >
-      <svg class="bi" aria-hidden="true">
-        <use xlink:href="#wallet2"></use>
-      </svg>
+      <i class="bi bi-journal-text"></i>
       <span>Historique</span>
     </a>
   </li>
