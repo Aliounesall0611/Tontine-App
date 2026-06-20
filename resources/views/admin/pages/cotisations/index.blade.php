@@ -14,7 +14,7 @@
     </div>
     {{-- Bouton de création d’une nouvelle cotisation --}}
     <a href="{{ route('cotisations.create') }}" class="btn btn-primary btn-sm mt-3 mt-md-0">
-        <i class="bi bi-plus-circle me-1"></i> Nouvelle cotisation
+        <i class="fas fa-plus-circle me-1"></i> Nouvelle cotisation
     </a>
 </div>
 
@@ -91,7 +91,7 @@
                                         href="{{ route('cotisations.show', $cotisation) }}"
                                         class="btn btn-sm btn-outline-primary me-1"
                                     >
-                                        <i class="bi bi-eye"></i>
+                                        <i class="fas fa-eye"></i>
                                     </a>
 
                                     {{-- Modifier la cotisation --}}
@@ -99,7 +99,7 @@
                                         href="{{ route('cotisations.edit', $cotisation) }}"
                                         class="btn btn-sm btn-outline-warning me-1"
                                     >
-                                        <i class="bi bi-pencil"></i>
+                                        <i class="fas fa-pencil-alt"></i>
                                     </a>
 
                                     {{-- Supprimer la cotisation :
@@ -115,7 +115,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-outline-danger" type="submit">
-                                            <i class="bi bi-trash"></i>
+                                            <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
                                 </td>

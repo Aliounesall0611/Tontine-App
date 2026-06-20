@@ -9,7 +9,7 @@
         <p class="text-muted mb-0">Gérez les membres de toutes vos tontines depuis un tableau clair.</p>
     </div>
     <a href="{{ route('membres.create') }}" class="btn btn-primary btn-sm mt-3 mt-md-0">
-        <i class="bi bi-plus-circle me-1"></i> Ajouter un membre
+        <i class="fas fa-plus-circle me-1"></i> Ajouter un membre
     </a>
 </div>
 
@@ -45,10 +45,10 @@
                                 <td>{{ $membre->tontine?->nom ?? '—' }}</td>
                                 <td class="text-end">
                                     <a href="{{ route('membres.show', $membre) }}" class="btn btn-sm btn-outline-primary me-1">
-                                        <i class="bi bi-eye"></i>
+                                        <i class="fas fa-eye"></i>
                                     </a>
                                     <a href="{{ route('membres.edit', $membre) }}" class="btn btn-sm btn-outline-warning me-1">
-                                        <i class="bi bi-pencil"></i>
+                                        <i class="fas fa-pencil-alt"></i>
                                     </a>
                                     <form action="{{ route('membres.destroy', $membre) }}"
                                           method="POST"
@@ -57,7 +57,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-outline-danger" type="submit">
-                                            <i class="bi bi-trash"></i>
+                                            <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
                                 </td>

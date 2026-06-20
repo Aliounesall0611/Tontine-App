@@ -10,7 +10,7 @@
 
     {{-- Bouton pour créer un nouveau tour --}}
     <a href="{{ route('tours.create') }}" class="btn btn-primary btn-sm">
-        <i class="bi bi-plus-circle me-1"></i> Nouveau tour
+        <i class="fas fa-plus-circle me-1"></i> Nouveau tour
     </a>
 </div>
 
@@ -77,7 +77,7 @@
                                         href="{{ route('tours.show', $tour) }}"
                                         class="btn btn-sm btn-outline-primary me-1"
                                     >
-                                        <i class="bi bi-eye"></i>
+                                        <i class="fas fa-eye"></i>
                                     </a>
 
                                     {{-- Modifier le tour --}}
@@ -85,7 +85,7 @@
                                         href="{{ route('tours.edit', $tour) }}"
                                         class="btn btn-sm btn-outline-warning me-1"
                                     >
-                                        <i class="bi bi-pencil"></i>
+                                        <i class="fas fa-pencil-alt"></i>
                                     </a>
 
                                     {{-- Supprimer le tour --}}
@@ -101,7 +101,7 @@
                                             class="btn btn-sm btn-outline-danger"
                                             type="submit"
                                         >
-                                            <i class="bi bi-trash"></i>
+                                            <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
                                 </td>

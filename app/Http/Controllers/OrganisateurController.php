@@ -68,9 +68,9 @@ class OrganisateurController extends Controller
         $org->telephone      = $validated['telephone'];
         $org->save();
 
-        // 3. Redirection (ici tu rediriges vers la page d'accueil, tu peux aussi
         //    choisir organisateurs.index si tu veux revenir à la liste).
-        return redirect('/')
+        return redirect()
+            ->route('organisateurs.index')
             ->with('success', 'Organisateur créé avec succès.');
     }
 

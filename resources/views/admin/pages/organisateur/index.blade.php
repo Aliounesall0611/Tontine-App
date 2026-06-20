@@ -10,7 +10,7 @@
 
     {{-- Bouton pour aller au formulaire de création d’un organisateur --}}
     <a href="{{ route('organisateurs.create') }}" class="btn btn-primary btn-sm">
-        <i class="bi bi-plus-circle me-1"></i> Ajouter un organisateur
+        <i class="fas fa-plus-circle me-1"></i> Ajouter un organisateur
     </a>
 </div>
 
@@ -60,7 +60,7 @@
                                     href="{{ route('organisateurs.show', $org) }}"
                                     class="btn btn-sm btn-outline-primary me-1"
                                 >
-                                    <i class="bi bi-eye"></i>
+                                    <i class="fas fa-eye"></i>
                                 </a>
 
                                 {{-- Bouton éditer : route organisateurs.edit --}}
@@ -68,7 +68,7 @@
                                     href="{{ route('organisateurs.edit', $org) }}"
                                     class="btn btn-sm btn-outline-warning me-1"
                                 >
-                                    <i class="bi bi-pencil"></i>
+                                    <i class="fas fa-pencil-alt"></i>
                                 </a>
 
                                 {{-- Formulaire de suppression :
@@ -84,7 +84,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-outline-danger">
-                                        <i class="bi bi-trash"></i>
+                                        <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
                             </td>

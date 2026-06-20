@@ -58,9 +58,7 @@
             class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('dashboard') ? 'active' : '' }}"
             href="{{ route('dashboard') }}"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#house-fill"></use>
-            </svg>
+            <i class="fas fa-home"></i>
             <span>Tableau de bord</span>
           </a>
         </li>
@@ -80,12 +78,12 @@
             aria-controls="submenu-tontines"
           >
             <span class="d-flex align-items-center gap-2">
-              <i class="bi bi-piggy-bank"></i>
+              <i class="fas fa-piggy-bank"></i>
               <span>Tontines</span>
             </span>
 
             <span class="chevron">
-              <i class="bi bi-chevron-down"></i>
+              <i class="fas fa-chevron-down"></i>
             </span>
           </button>
 
@@ -100,7 +98,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tontines.index') ? 'active' : '' }}"
                   href="{{ route('tontines.index') }}"
                 >
-                  <i class="bi bi-list-ul"></i>
+                  <i class="fas fa-list-ul"></i>
                   <span>Liste des tontines</span>
                 </a>
               </li>
@@ -109,7 +107,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tontines.create') ? 'active' : '' }}"
                   href="{{ route('tontines.create') }}"
                 >
-                  <i class="bi bi-plus-circle"></i>
+                  <i class="fas fa-plus-circle"></i>
                   <span>Ajouter une tontine</span>
                 </a>
               </li>
@@ -128,11 +126,11 @@
             aria-controls="submenu-organisateurs"
           >
             <span class="d-flex align-items-center gap-2">
-              <i class="bi bi-people-fill"></i>
+              <i class="fas fa-users"></i>
               <span>Organisateurs</span>
             </span>
             <span class="chevron">
-              <i class="bi bi-chevron-down"></i>
+              <i class="fas fa-chevron-down"></i>
             </span>
           </button>
 
@@ -147,7 +145,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('organisateurs.index') ? 'active' : '' }}"
                   href="{{ route('organisateurs.index') }}"
                 >
-                  <i class="bi bi-list-check"></i>
+                  <i class="fas fa-list-check"></i>
                   <span>Liste des organisateurs</span>
                 </a>
               </li>
@@ -156,7 +154,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('organisateurs.create') ? 'active' : '' }}"
                   href="{{ route('organisateurs.create') }}"
                 >
-                  <i class="bi bi-person-plus"></i>
+                  <i class="fas fa-user-plus"></i>
                   <span>Ajouter un organisateur</span>
                 </a>
               </li>
@@ -175,11 +173,11 @@
             aria-controls="submenu-membres"
           >
             <span class="d-flex align-items-center gap-2">
-              <i class="bi bi-person-lines-fill"></i>
+              <i class="fas fa-user-friends"></i>
               <span>Membres</span>
             </span>
             <span class="chevron">
-              <i class="bi bi-chevron-down"></i>
+              <i class="fas fa-chevron-down"></i>
             </span>
           </button>
 
@@ -194,7 +192,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('membres.index') ? 'active' : '' }}"
                   href="{{ route('membres.index') }}"
                 >
-                  <i class="bi bi-people"></i>
+                  <i class="fas fa-users"></i>
                   <span>Liste des membres</span>
                 </a>
               </li>
@@ -203,7 +201,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('membres.create') ? 'active' : '' }}"
                   href="{{ route('membres.create') }}"
                 >
-                  <i class="bi bi-person-plus"></i>
+                  <i class="fas fa-user-plus"></i>
                   <span>Ajouter un membre</span>
                 </a>
               </li>
@@ -225,11 +223,11 @@
             aria-controls="submenu-cotisations"
           >
             <span class="d-flex align-items-center gap-2">
-              <i class="bi bi-wallet2"></i>
+              <i class="fas fa-wallet"></i>
               <span>Cotisations</span>
             </span>
             <span class="chevron">
-              <i class="bi bi-chevron-down"></i>
+              <i class="fas fa-chevron-down"></i>
             </span>
           </button>
 
@@ -244,7 +242,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('cotisations.index') ? 'active' : '' }}"
                   href="{{ route('cotisations.index') }}"
                 >
-                  <i class="bi bi-list-ul"></i>
+                  <i class="fas fa-list-ul"></i>
                   <span>Liste des cotisations</span>
                 </a>
               </li>
@@ -253,7 +251,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('cotisations.create') ? 'active' : '' }}"
                   href="{{ route('cotisations.create') }}"
                 >
-                  <i class="bi bi-plus-circle"></i>
+                  <i class="fas fa-plus-circle"></i>
                   <span>Ajouter une cotisation</span>
                 </a>
               </li>
@@ -272,11 +270,11 @@
             aria-controls="submenu-tours"
           >
             <span class="d-flex align-items-center gap-2">
-              <i class="bi bi-graph-up"></i>
+              <i class="fas fa-chart-line"></i>
               <span>Tours</span>
             </span>
             <span class="chevron">
-              <i class="bi bi-chevron-down"></i>
+              <i class="fas fa-chevron-down"></i>
             </span>
           </button>
 
@@ -291,7 +289,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tours.index') ? 'active' : '' }}"
                   href="{{ route('tours.index') }}"
                 >
-                  <i class="bi bi-list-stars"></i>
+                  <i class="fas fa-list-stars"></i>
                   <span>Liste des tours</span>
                 </a>
               </li>
@@ -300,7 +298,7 @@
                   class="nav-link d-flex align-items-center gap-2 py-1 {{ request()->routeIs('tours.create') ? 'active' : '' }}"
                   href="{{ route('tours.create') }}"
                 >
-                  <i class="bi bi-plus-circle"></i>
+                  <i class="fas fa-plus-circle"></i>
                   <span>Ajouter un tour</span>
                 </a>
               </li>
@@ -318,9 +316,7 @@
             class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
             href="{{ route('profile.edit') }}"
           >
-            <svg class="bi" aria-hidden="true">
-              <use xlink:href="#gear-wide-connected"></use>
-            </svg>
+            <i class="fas fa-cog"></i>
             <span>Mon compte</span>
           </a>
         </li>
@@ -332,9 +328,7 @@
               type="submit"
               class="nav-link d-flex align-items-center gap-2 btn btn-link p-0 text-start text-danger"
             >
-              <svg class="bi" aria-hidden="true">
-                <use xlink:href="#door-closed"></use>
-              </svg>
+              <i class="fas fa-sign-out-alt"></i>
               <span>Déconnexion</span>
             </button>
           </form>
