@@ -33,6 +33,7 @@ class Organisateur extends Model
         'adresse',
         'telephone',
         'date_naissance',
+        'user_id', // Lien vers la table "users" pour l'authentification
     ];
 
     /**
@@ -49,5 +50,26 @@ class Organisateur extends Model
     public function tontines()
     {
         return $this->hasMany(Tontine::class, 'organisateur_id');
+    }
+
+     public function membres()
+    {
+        return $this->hasMany(Membre::class, 'organisateur_id');
+    }
+
+    /**
+     * Relation avec l'utilisateur (User)
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+     /**
+     * Obtenir le nom complet de l'organisateur
+     */
+    public function getNomCompletAttribute()
+    {
+        return $this->prenom . ' ' . $this->nom;
     }
 }

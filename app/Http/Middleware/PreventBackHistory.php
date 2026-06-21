@@ -28,10 +28,8 @@ class PreventBackHistory
 
         // On ajoute des en-têtes HTTP à la réponse pour indiquer au navigateur
         // qu'il ne doit pas conserver cette page en cache. [web:289][web:291]
-        return $response->header('Cache-Control', 'no-cache, no-store, must-revalidate')
-                        // "Pragma: no-cache" est là pour compatibilité avec certains vieux navigateurs.
+       return $response->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
                         ->header('Pragma', 'no-cache')
-                        // "Expires: 0" indique que la ressource est déjà expirée.
-                        ->header('Expires', '0');
+                        ->header('Expires', 'Sat, 01 Jan 2000 00:00:00 GMT');
     }
 }

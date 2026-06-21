@@ -84,8 +84,8 @@ class Tontine extends Model
      */
     public function membres()
     {
-        // Laravel devinera par défaut la clé étrangère "tontine_id" sur membres.
-        return $this->hasMany(Membre::class);
+
+        return $this->belongsToMany(Membre::class, 'membre_tontine');
     }
 
     /**

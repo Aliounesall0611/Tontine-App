@@ -62,31 +62,12 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Relation : un utilisateur appartient à un profil Membre (optionnel).
-     *
-     * Type : many-to-one (belongsTo).
-     * - Clé étrangère : membre_id sur la table "users".
-     * - Modèle parent : Membre.
-     *
-     * Cette relation est l'inverse de :
-     *   Membre::hasOne(User::class)
-     *
-     * Exemple :
-     *   $user->membre?->tontine->nom
-     */
-    public function membre()
-    {
-        return $this->belongsTo(Membre::class);
-    }
+    // =============================================
+    // MÉTHODES DE VÉRIFICATION DES RÔLES
+    // =============================================
 
     /**
-     * Petit helper : savoir si l'utilisateur est admin.
-     *
-     * Retourne true si le champ role vaut 'admin'.
-     *
-     * Exemple :
-     *   if (Auth::user()->isAdmin()) { ... }
+     * Vérifie si l'utilisateur est un administrateur
      */
     public function isAdmin(): bool
     {
@@ -94,15 +75,46 @@ class User extends Authenticatable
     }
 
     /**
-     * Petit helper : savoir si l'utilisateur est un membre.
-     *
-     * Retourne true si le champ role vaut 'membre'.
-     *
-     * Exemple :
-     *   if (auth()->user()->isMembre()) { ... }
+     * Vérifie si l'utilisateur est un organisateur
+     */
+    public function isOrganisateur(): bool
+    {
+        return $this->role === 'organisateur';
+    }
+
+    /**
+     * Vérifie si l'utilisateur est un membre
      */
     public function isMembre(): bool
     {
         return $this->role === 'membre';
+    }
+
+    // =============================================
+    // RELATIONS
+    // =============================================
+
+    /**
+     * Relation avec le profil organisateur
+     */
+    public function organisateur()
+    {
+        return $this->hasOne(Organisateur::class, 'user_id');
+    }
+
+    /**
+     * Relation avec le profil membre
+     */
+    public function membre()
+    {
+        return $this->hasOne(Membre::class, 'user_id');
+    }
+
+    /**
+     * Tontines organisées par cet utilisateur (via organisateur)
+     */
+    public function tontines()
+    {
+        return $this->hasManyThrough(Tontine::class, Organisateur::class, 'user_id', 'organisateur_id');
     }
 }

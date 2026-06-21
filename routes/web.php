@@ -1,53 +1,31 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CotisationController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\MembreController;
-use App\Http\Controllers\OrganisateurController;
-use App\Http\Controllers\TontineController;
-use App\Http\Controllers\TourController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OrganisateurController as AdminOrganisateurController;
+use App\Http\Controllers\Admin\MembreController as AdminMembreController;
+use App\Http\Controllers\Organisateur\DashboardController as OrganisateurDashboardController;
+use App\Http\Controllers\Organisateur\TontineController as OrganisateurTontineController;
+use App\Http\Controllers\Organisateur\MembreController as OrganisateurMembreController;
+use App\Http\Controllers\Organisateur\TourController as OrganisateurTourController;
+use App\Http\Controllers\Organisateur\CotisationController as OrganisateurCotisationController;
+use App\Http\Controllers\Membre\MembreDashboardController;
+use App\Http\Controllers\Membre\MembreTontineController;
+use App\Http\Controllers\Membre\MembreCotisationController;
+use App\Http\Controllers\Membre\MembreProfileController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\MembreDashboardController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MembreTontineController;
-use App\Http\Controllers\MembreCotisationController;
-use App\Http\Controllers\MembreProfileController;
 use App\Models\User;
 use App\Models\Tontine;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| routes/web.php
+| Page d'accueil publique
 |--------------------------------------------------------------------------
-|
-| Ici, on déclare toutes les routes "web" de l'application :
-| - page d’accueil publique
-| - routes d’authentification (login / register)
-| - routes protégées accessibles uniquement aux utilisateurs connectés
-|   (admin + membre), avec différentes sections selon le rôle.
-|
 */
-
-/*
-|--------------------------------------------------------------------------
-| Page d’accueil publique
-|--------------------------------------------------------------------------
-|
-| Route GET "/" (page d’accueil accessible à tout le monde).
-| On y affiche quelques statistiques simples (nombre d’utilisateurs,
-| nombre de tontines) récupérées depuis la base.
-|
-*/
-
 Route::get('/', function () {
-    // Compter tous les utilisateurs enregistrés
     $usersCount = User::count();
-
-    // Compter toutes les tontines enregistrées
     $tontinesCount = Tontine::count();
-
-    // On envoie ces valeurs à la vue "home.blade.php"
     return view('home', compact('usersCount', 'tontinesCount'));
 })->name('home');
 
@@ -55,217 +33,122 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 | Routes publiques (invité)
 |--------------------------------------------------------------------------
-|
-| Ces routes sont accessibles sans être connecté.
-| On les protège avec le middleware "guest" pour empêcher un utilisateur
-| déjà connecté de revoir la page de login.
-|
 */
-
-// Groupe de routes réservé aux invités (non connectés)
 Route::middleware('guest')->group(function () {
-    // Formulaire de connexion (GET)
-    Route::get('/login', [AuthController::class, 'showLoginForm'])
-        ->name('login');
-
-    // Traitement du formulaire de connexion (POST)
-    Route::post('/login', [AuthController::class, 'login'])
-        ->name('login.post');
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 });
 
-// Formulaire d’inscription (accessible publiquement)
-Route::get('/register', [AuthController::class, 'showRegisterForm'])
-    ->name('register');
-
-// Traitement du formulaire d’inscription
-Route::post('/register', [AuthController::class, 'register'])
-    ->name('register.post');
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
 /*
 |--------------------------------------------------------------------------
 | Routes protégées (utilisateur connecté)
 |--------------------------------------------------------------------------
-|
-| Toutes les routes définies dans ce groupe nécessitent :
-| - être connecté ("auth")
-| - et passer par le middleware "prevent-back-history" qui empêche
-|   de revenir sur les pages protégées après déconnexion via le
-|   bouton "Retour" du navigateur. [web:171][web:178]
-|
-| À l’intérieur, on a :
-| - le dashboard ADMIN
-| - le dashboard MEMBRE + ses pages (tontine, cotisations, profil)
-| - les resources de gestion (organisateurs, membres, tontines,
-|   cotisations, tours)
-| - la gestion du profil de l’utilisateur connecté
-| - la déconnexion
-|
 */
-
 Route::middleware(['auth', 'prevent-back-history'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Tableau de bord ADMIN
+    | ESPACE ADMIN (Gestion globale)
     |--------------------------------------------------------------------------
-    |
-    | Route du tableau de bord principal (admin).
-    | C’est ici que les utilisateurs avec le rôle "admin" arriveront
-    | après connexion. (Le contrôleur pourra vérifier le rôle.)
-    |
     */
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+    Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
+
+        // Dashboard Admin
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        // Gestion des organisateurs (CRUD complet)
+        Route::resource('organisateurs', AdminOrganisateurController::class);
+
+        // =============================================
+        // Gestion des membres (CRUD complet)
+        // =============================================
+        Route::resource('membres', AdminMembreController::class);
+
+        // =============================================
+        // Vue globale des tontines
+        // =============================================
+        Route::get('/tontines', [AdminDashboardController::class, 'tontines'])->name('tontines.index');
+        Route::get('/tontines/{tontine}', [AdminDashboardController::class, 'showTontine'])->name('tontines.show');
+
+       // Profil admin
+Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    });
 
     /*
     |--------------------------------------------------------------------------
-    | Tableau de bord MEMBRE
+    | ESPACE ORGANISATEUR
     |--------------------------------------------------------------------------
-    |
-    | Route du tableau de bord pour les utilisateurs ayant le rôle "membre".
-    | Permet d’afficher une vue différente de celle de l’admin.
-    |
     */
-    Route::get('/membre/dashboard', [MembreDashboardController::class, 'index'])
-        ->name('membre.dashboard');
+    Route::prefix('organisateur')->name('organisateur.')->middleware('organisateur')->group(function () {
+
+        // Dashboard
+        Route::get('/dashboard', [OrganisateurDashboardController::class, 'index'])->name('dashboard');
+
+        // Gestion des tontines (CRUD complet)
+        Route::resource('tontines', OrganisateurTontineController::class);
+
+        // Gestion des membres (CRUD complet)
+        Route::resource('membres', OrganisateurMembreController::class);
+
+        // Gestion des tours et cotisations
+        Route::prefix('tontines/{tontine}')->group(function () {
+            Route::resource('tours', OrganisateurTourController::class);
+
+            Route::get('/cotisations', [OrganisateurCotisationController::class, 'index'])->name('cotisations.index');
+            Route::get('/cotisations/create', [OrganisateurCotisationController::class, 'create'])->name('cotisations.create');
+            Route::post('/cotisations', [OrganisateurCotisationController::class, 'store'])->name('cotisations.store');
+            Route::get('/cotisations/{cotisation}/edit', [OrganisateurCotisationController::class, 'edit'])->name('cotisations.edit');
+            Route::put('/cotisations/{cotisation}', [OrganisateurCotisationController::class, 'update'])->name('cotisations.update');
+            Route::delete('/cotisations/{cotisation}', [OrganisateurCotisationController::class, 'destroy'])->name('cotisations.destroy');
+            // Valider une cotisation (marquer comme payée)
+        Route::post('/cotisations/{cotisation}/valider', [OrganisateurCotisationController::class, 'valider'])
+            ->name('cotisations.valider');
+            // Annuler une cotisation (remettre en attente)
+        Route::post('/cotisations/{cotisation}/annuler', [OrganisateurCotisationController::class, 'annuler'])
+            ->name('cotisations.annuler');
+            Route::post('/tours/{tour}/payer-tout', [OrganisateurCotisationController::class, 'payerTour'])
+            ->name('cotisations.payerTour');
+            // Terminer un tour et passer au suivant
+        Route::post('/tours/{tour}/terminer', [OrganisateurTourController::class, 'terminer'])
+            ->name('tours.terminer');
+
+            // Paiement groupé
+            Route::post('/tours/{tour}/paiements', [OrganisateurCotisationController::class, 'payerTour'])->name('tours.payer');
+        });
+
+        // Profil
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    });
 
     /*
     |--------------------------------------------------------------------------
-    | Espace MEMBRE : Tontine
+    | ESPACE MEMBRE
     |--------------------------------------------------------------------------
-    |
-    | Affiche le détail de la tontine d’un membre connecté.
-    | Le contrôleur "MembreTontineController" se charge de retrouver
-    | la tontine liée à ce membre (via les relations).
-    |
     */
-    Route::get('/membre/tontine', [MembreTontineController::class, 'show'])
-        ->name('membre.tontine.show');
+    Route::prefix('membre')->name('membre.')->middleware('membre')->group(function () {
+
+        Route::get('/dashboard', [MembreDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/tontine', [MembreTontineController::class, 'show'])->name('tontine.show');
+        Route::get('/cotisations', [MembreCotisationController::class, 'index'])->name('cotisations.index');
+        Route::get('/cotisations/{cotisation}', [MembreCotisationController::class, 'show'])->name('cotisations.show');
+
+        Route::get('/profile', [MembreProfileController::class, 'edit'])->name('profile.edit');
+        Route::post('/profile', [MembreProfileController::class, 'update'])->name('profile.update');
+        Route::post('/profile/password', [MembreProfileController::class, 'updatePassword'])->name('profile.password');
+    });
 
     /*
     |--------------------------------------------------------------------------
-    | Espace MEMBRE : Cotisations
+    | Profil commun et déconnexion
     |--------------------------------------------------------------------------
-    |
-    | Affiche l’historique des cotisations du membre connecté pour sa tontine.
-    | Le contrôleur "MembreCotisationController" filtre les cotisations
-    | par rapport au membre authentifié.
-    |
     */
-    Route::get('/membre/cotisations', [MembreCotisationController::class, 'index'])
-        ->name('membre.cotisations.index');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Espace MEMBRE : Profil
-    |--------------------------------------------------------------------------
-    |
-    | Permet au membre de consulter et de modifier ses informations
-    | personnelles, ainsi que son mot de passe.
-    |
-    */
-    // Affichage du formulaire de profil
-    Route::get('/membre/profile', [MembreProfileController::class, 'edit'])
-        ->name('membre.profile.edit');
-
-    // Mise à jour des infos de profil
-    Route::post('/membre/profile', [MembreProfileController::class, 'update'])
-        ->name('membre.profile.update');
-
-    // Mise à jour du mot de passe
-    Route::post('/membre/profile/password', [MembreProfileController::class, 'updatePassword'])
-        ->name('membre.profile.password');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Gestion des organisateurs (ADMIN)
-    |--------------------------------------------------------------------------
-    |
-    | Route::resource génère automatiquement toutes les routes CRUD
-    | pour le contrôleur "OrganisateurController" :
-    | - index, create, store, show, edit, update, destroy. [web:175][web:179]
-    |
-    | Ces routes sont destinées à la gestion des organisateurs par l’admin.
-    |
-    */
-    Route::resource('organisateurs', OrganisateurController::class);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Gestion des membres (ADMIN)
-    |--------------------------------------------------------------------------
-    |
-    | Même principe : toutes les routes CRUD pour le modèle "Membre".
-    |
-    */
-    Route::resource('membres', MembreController::class);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Gestion des tontines (ADMIN)
-    |--------------------------------------------------------------------------
-    |
-    | Toutes les routes CRUD pour les tontines.
-    | Exemple d’URL générées :
-    | - GET  /tontines          -> index
-    | - GET  /tontines/create   -> create
-    | - POST /tontines          -> store
-    | - GET  /tontines/{id}     -> show
-    | - GET  /tontines/{id}/edit -> edit
-    | - PUT  /tontines/{id}     -> update
-    | - DELETE /tontines/{id}   -> destroy. [web:179]
-    |
-    */
-    Route::resource('tontines', TontineController::class);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Gestion des cotisations (ADMIN)
-    |--------------------------------------------------------------------------
-    |
-    | Routes CRUD pour les cotisations (paiements des membres).
-    |
-    */
-    Route::resource('cotisations', CotisationController::class);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Gestion des tours (ADMIN)
-    |--------------------------------------------------------------------------
-    |
-    | Routes CRUD pour les tours de versement de chaque tontine.
-    |
-    */
-    Route::resource('tours', TourController::class);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Profil de l’utilisateur connecté (ADMIN ou MEMBRE)
-    |--------------------------------------------------------------------------
-    |
-    | Permet à n’importe quel utilisateur connecté (admin ou membre) de
-    | gérer les infos de son compte via "ProfileController".
-    | (Cette partie est distincte du profil membre spécifique ci‑dessus.)
-    |
-    */
-    // Affichage du formulaire de compte
-    Route::get('/compte', [ProfileController::class, 'edit'])
-        ->name('profile.edit');
-
-    // Mise à jour des informations de compte
-    Route::post('/compte', [ProfileController::class, 'update'])
-        ->name('profile.update');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Déconnexion
-    |--------------------------------------------------------------------------
-    |
-    | Route POST pour déconnecter l’utilisateur.
-    | Après logout, le middleware "prevent-back-history" empêche
-    | l’accès aux pages protégées via le bouton "Retour". [web:171][web:172]
-    |
-    */
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+    Route::get('/compte', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/compte', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

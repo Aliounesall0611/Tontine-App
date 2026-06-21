@@ -34,6 +34,8 @@ class Membre extends Model
         'cni',
         'tontine_id',
         'email',
+         'organisateur_id',
+        'user_id',
     ];
 
     /**
@@ -46,9 +48,9 @@ class Membre extends Model
      * Exemple d'utilisation :
      *   $membre->tontine->nom
      */
-    public function tontine(): BelongsTo
+   public function tontines()
     {
-        return $this->belongsTo(Tontine::class, 'tontine_id');
+        return $this->belongsToMany(Tontine::class, 'membre_tontine');
     }
 
     /**
@@ -98,5 +100,18 @@ class Membre extends Model
     public function user()
     {
         return $this->hasOne(User::class);
+    }
+
+     public function organisateur()
+    {
+        return $this->belongsTo(Organisateur::class, 'organisateur_id');
+    }
+
+     /**
+     * Obtenir le nom complet du membre
+     */
+    public function getNomCompletAttribute()
+    {
+        return $this->prenom . ' ' . $this->nom;
     }
 }
